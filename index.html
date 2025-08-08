@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手部追踪画图应用</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 顶部状态栏 -->
+        <div class="status-bar">
+            <div class="status-bar-left">
+                <h1 class="app-title">手部追踪画图应用</h1>
+            </div>
+
+            <div class="status-bar-center">
+                <div class="control-group">
+                    <label for="brushSize">画笔大小:</label>
+                    <input type="range" id="brushSize" min="1" max="20" value="5">
+                    <span id="brushSizeValue">5</span>
+                </div>
+
+                <div class="control-group">
+                    <label>颜色选择:</label>
+                    <div class="color-palette">
+                        <div class="color-option" data-color="#FF0000" style="background-color: #FF0000;"></div>
+                        <div class="color-option" data-color="#00FF00" style="background-color: #00FF00;"></div>
+                        <div class="color-option" data-color="#0000FF" style="background-color: #0000FF;"></div>
+                        <div class="color-option" data-color="#FFFF00" style="background-color: #FFFF00;"></div>
+                        <div class="color-option" data-color="#FF00FF" style="background-color: #FF00FF;"></div>
+                        <div class="color-option" data-color="#00FFFF" style="background-color: #00FFFF;"></div>
+                        <div class="color-option" data-color="#FFA500" style="background-color: #FFA500;"></div>
+                        <div class="color-option" data-color="#800080" style="background-color: #800080;"></div>
+                        <div class="color-option" data-color="#000000" style="background-color: #000000;"></div>
+                        <div class="color-option" data-color="#FFFFFF"
+                            style="background-color: #FFFFFF; border: 1px solid #ccc;"></div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="drawingMode">绘画模式:</label>
+                    <select id="drawingMode" class="mode-select">
+                        <option value="brush">画笔</option>
+                        <option value="eraser">橡皮擦</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="templateSelect">简笔画模板:</label>
+                    <select id="templateSelect" class="template-select">
+                        <option value="">无模板</option>
+                        <option value="house">房子</option>
+                        <option value="tree">树</option>
+                        <option value="flower">花朵</option>
+                        <option value="sun">太阳</option>
+                        <option value="moon">月亮</option>
+                        <option value="star">星星</option>
+                        <option value="heart">爱心</option>
+                        <option value="cat">小猫</option>
+                        <option value="dog">小狗</option>
+                        <option value="bird">小鸟</option>
+                        <option value="fish">小鱼</option>
+                        <option value="butterfly">蝴蝶</option>
+                        <option value="car">汽车</option>
+                        <option value="boat">小船</option>
+                        <option value="airplane">飞机</option>
+                        <option value="robot">机器人</option>
+                        <option value="castle">城堡</option>
+                        <option value="mountain">山</option>
+                        <option value="cloud">云朵</option>
+                        <option value="rainbow">彩虹</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="status-bar-right">
+                <div class="status-info">
+                    <span>手部: <span id="handStatus">未检测到</span></span>
+                    <span>绘画: <span id="drawingStatus">未激活</span></span>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="clearCanvas" class="btn btn-danger">清除</button>
+                    <button id="downloadCanvas" class="btn btn-success">下载</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 全屏摄像头画布 -->
+        <div class="camera-canvas-container">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="drawingCanvas" class="drawing-canvas"></canvas>
+            <canvas id="templateCanvas" class="template-canvas"></canvas>
+            <div class="hand-indicator" id="handIndicator">
+                <div class="hand-dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1640029074/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1620248252/drawing_utils.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

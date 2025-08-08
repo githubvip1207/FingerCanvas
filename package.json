@@ -1,0 +1,27 @@
+{
+    "name": "hand-drawing-app",
+    "version": "1.0.0",
+    "description": "基于MediaPipe的手部追踪画图应用",
+    "main": "index.html",
+    "scripts": {
+        "start": "npx http-server -p 8000 -o",
+        "dev": "npx http-server -p 8000 -o -c-1",
+        "serve": "python start-server.py"
+    },
+    "keywords": [
+        "hand-tracking",
+        "drawing",
+        "mediapipe",
+        "webcam",
+        "canvas",
+        "javascript"
+    ],
+    "author": "Your Name",
+    "license": "MIT",
+    "devDependencies": {
+        "http-server": "^14.1.1"
+    },
+    "engines": {
+        "node": ">=14.0.0"
+    }
+}
